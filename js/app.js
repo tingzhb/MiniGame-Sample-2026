@@ -1,11 +1,12 @@
 // Variables
-const letterBank = ["a", "b", "c"];
+const letterBank = ["a", "b", "c", "d", "e", "f", "g"];
 let chosenLetter;
 
 let pointsPerAnswer = 100;
+let pointsPenalty = 10;
 let playerScore = 0;
 
-let roundsPerGame = 2;
+let roundsPerGame = 5;
 let roundsCompleted = 0;
 
 // DOM
@@ -41,7 +42,7 @@ function selectNewLetter() {
 
 function checkGuess(letter1, letter2) {
   if (letter1 === letter2) {
-    feedbackText.innerText = "Well Done! Correct letter was " + letter2 + ". Guess Again!";
+    feedbackText.innerText = "Well Done! Correct letter was " + letter2 + ". +" + pointsPerAnswer + " points. Guess Again!";
     increasePlayerScore();
     selectNewLetter();
     roundsCompleted++;
@@ -56,12 +57,18 @@ function checkGuess(letter1, letter2) {
 
 
   } else {
-    feedbackText.innerText = "You guessed " + letter1 + ". Try Again!";
+    feedbackText.innerText = "You guessed " + letter1 + ". -" + pointsPenalty + " points. Try Again!";
+    decreasePlayerScore();
   }
 }
 
 function increasePlayerScore() {
   playerScore += pointsPerAnswer;
+  score.innerText = "Score: " + playerScore;
+}
+
+function decreasePlayerScore() {
+  playerScore -= pointsPenalty;
   score.innerText = "Score: " + playerScore;
 }
 
