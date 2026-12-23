@@ -54,8 +54,6 @@ function checkGuess(letter1, letter2) {
       playerNameInput.hidden = false;
       submitButton.hidden = false;
     }
-
-
   } else {
     feedbackText.innerText = "You guessed " + letter1 + ". -" + pointsPenalty + " points. Try Again!";
     decreasePlayerScore();
@@ -75,4 +73,8 @@ function decreasePlayerScore() {
 function submitScore() {
   console.log("Player Name: " + playerNameInput.value);
   console.log("Player Score: " + playerScore);
+
+  // TODO: Connect to API Endpoint for score submission.
 }
+
+// TODO: Get Scoreboard?
