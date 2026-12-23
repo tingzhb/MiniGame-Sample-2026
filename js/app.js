@@ -1,9 +1,12 @@
 // Variables
-const letterBank = ["a", "b", "c", "d", "e", "f"];
+const letterBank = ["a", "b", "c"];
 let chosenLetter;
 
 let pointsPerAnswer = 100;
 let playerScore = 0;
+
+let roundsPerGame = 2;
+let roundsCompleted = 0;
 
 // DOM
 const guessInput = document.getElementById("guessInput");
@@ -11,14 +14,24 @@ const guessButton = document.getElementById("guessButton");
 const feedbackText = document.getElementById("feedbackText");
 const score = document.getElementById("score");
 
+const playerNameInput = document.getElementById("playerName");
+const submitButton = document.getElementById("submitScore");
+
 // Event Listeners
 guessButton.addEventListener("click", () => {
   checkGuess(guessInput.value, chosenLetter);
 });
 
+submitButton.addEventListener("click", () => {
+  submitScore();
+})
+
 
 // Page Loads
 selectNewLetter();
+playerNameInput.hidden = true;
+submitButton.hidden = true;
+
 
 // Functions
 function selectNewLetter() {
@@ -31,6 +44,17 @@ function checkGuess(letter1, letter2) {
     feedbackText.innerText = "Well Done! Correct letter was " + letter2 + ". Guess Again!";
     increasePlayerScore();
     selectNewLetter();
+    roundsCompleted++;
+
+    if (roundsCompleted >= roundsPerGame) {
+      feedbackText.innerText = "Well Done! Correct letter was " + letter2 + ". Game Over!";
+      guessInput.hidden = true;
+      guessButton.hidden = true;
+      playerNameInput.hidden = false;
+      submitButton.hidden = false;
+    }
+
+
   } else {
     feedbackText.innerText = "You guessed " + letter1 + ". Try Again!";
   }
@@ -41,3 +65,7 @@ function increasePlayerScore() {
   score.innerText = "Score: " + playerScore;
 }
 
+function submitScore() {
+  console.log("Player Name: " + playerNameInput.value);
+  console.log("Player Score: " + playerScore);
+}
